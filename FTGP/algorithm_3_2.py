@@ -288,6 +288,12 @@ def varAnd_twotree(toolbox, cxpb, mutpb, pop_main):
                     offspring[i + 1][2], = toolbox.mutate_vis(offspring[i + 1][2])
                 else:
                     offspring[i][2], offspring[i + 1][2] = toolbox.mate(offspring[i][2], offspring[i + 1][2])
+
+                if (offspring[i][3] == offspring[i + 1][3]) or (pop_compare(offspring[i][3], offspring[i + 1][3])):
+                    offspring[i][3], = toolbox.mutate_BTI(offspring[i][3])
+                    offspring[i + 1][3], = toolbox.mutate_BTI(offspring[i + 1][3])
+                else:
+                    offspring[i][3], offspring[i + 1][3] = toolbox.mate(offspring[i][3], offspring[i + 1][3])
             else:
                 offspring[i][0], = toolbox.mutate_band(offspring[i][0])
                 offspring[i + 1][0], = toolbox.mutate_band(offspring[i + 1][0])
@@ -295,6 +301,8 @@ def varAnd_twotree(toolbox, cxpb, mutpb, pop_main):
                 offspring[i + 1][1], = toolbox.mutate_glcm(offspring[i + 1][1])
                 offspring[i][2], = toolbox.mutate_vis(offspring[i][2])
                 offspring[i + 1][2], = toolbox.mutate_vis(offspring[i + 1][2])
+                offspring[i][3], = toolbox.mutate_BTI(offspring[i][3])
+                offspring[i + 1][3], = toolbox.mutate_BTI(offspring[i + 1][3])
             del offspring[i].fitness.values, offspring[i + 1].fitness.values
             i += 2
         # 突变过程
@@ -305,6 +313,8 @@ def varAnd_twotree(toolbox, cxpb, mutpb, pop_main):
             offspring[i + 1][1], = toolbox.mutate_glcm(offspring[i + 1][1])
             offspring[i][2], = toolbox.mutate_vis(offspring[i][2])
             offspring[i + 1][2], = toolbox.mutate_vis(offspring[i + 1][2])
+            offspring[i][3], = toolbox.mutate_BTI(offspring[i][3])
+            offspring[i + 1][3], = toolbox.mutate_BTI(offspring[i + 1][3])
             del offspring[i].fitness.values, offspring[i + 1].fitness.values
             i += 2
     return offspring
